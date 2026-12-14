@@ -21,11 +21,13 @@ serde_with = { version = "3.8", default-features = false, features = [
     "indexmap_2",
 ] }
 
-bincode = { version = "2", features = ["serde"], optional = true }
+rmp-serde = { version = "1", optional = true }
 yaml_serde = { version = "0.10", optional = true }
 
 [features]
-bincode = ["dep:bincode", "dep:yaml_serde"]
+# Builds the target database for `builtin-targets`, encoded as MessagePack (rmp-serde).
+# bincode was replaced because it is unmaintained (RUSTSEC-2025-0141).
+builtin-database = ["dep:rmp-serde", "dep:yaml_serde"]
 
 [lints]
 workspace = true

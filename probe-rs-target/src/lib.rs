@@ -32,7 +32,7 @@ pub use memory::{
     RegionMergeIterator, SectorDescription, SectorInfo,
 };
 
-#[cfg(feature = "bincode")]
+#[cfg(feature = "builtin-database")]
 mod builtin_targets {
     use std::fs::{read_dir, read_to_string};
     use std::io;
@@ -40,7 +40,7 @@ mod builtin_targets {
 
     use crate::ChipFamily;
 
-    /// Process target yamls at the given source paths, and produce a bincode-encoded file at the destination path.
+    /// Process target yamls at the given source paths, and produce a MessagePack-encoded file at the destination path.
     pub fn process_targets(source_paths: &[PathBuf], dest_path: &Path) {
         let mut families = Vec::new();
         let mut process_target_yaml = |file: &Path| {
@@ -64,18 +64,17 @@ mod builtin_targets {
             visit_dirs(path, &mut process_target_yaml).unwrap();
         }
 
-        let config = bincode::config::standard();
-        let families_bin = bincode::serde::encode_to_vec(&families, config)
-            .expect("Failed to serialize families as bincode");
+        let families_bin = rmp_serde::to_vec_named(&families)
+            .expect("Failed to serialize families as MessagePack");
 
         std::fs::write(dest_path, &families_bin).unwrap();
 
-        // Check if we can deserialize the bincode again, otherwise the binary will not be usable.
+        // Check if we can deserialize the MessagePack again, otherwise the binary will not be usable.
         if let Err(deserialize_error) =
-            bincode::serde::decode_from_slice::<Vec<ChipFamily>, _>(&families_bin, config)
+            rmp_serde::from_slice::<Vec<ChipFamily>>(&families_bin)
         {
             panic!(
-                "Failed to deserialize supported target definitions from bincode: {deserialize_error:?}"
+                "Failed to deserialize supported target definitions from MessagePack: {deserialize_error:?}"
             );
         }
     }
@@ -106,5 +105,5 @@ mod builtin_targets {
     }
 }
 
-#[cfg(feature = "bincode")]
+#[cfg(feature = "builtin-database")]
 pub use builtin_targets::process_targets;

@@ -25,7 +25,7 @@ default = ["builtin-targets", "cmsisdap_v1", "builtin-formats", "coredump"]
 flate2 = ["dep:flate2"]
 
 # Enable all built in targets.
-builtin-targets = ["dep:bincode", "dep:probe-rs-target"]
+builtin-targets = ["dep:rmp-serde", "dep:probe-rs-target"]
 cmsisdap_v1 = ["dep:hidapi"]
 
 # Enables the bin, hex, elf image formats
@@ -45,7 +45,6 @@ probe-rs-target.workspace = true
 serde.workspace = true
 yaml_serde.workspace = true
 
-bincode = { version = "2", features = ["serde"], optional = true }
 bitfield = "0.19.0"
 bitvec = "1"
 hidapi = { version = "2.6.4", default-features = false, features = [
@@ -87,7 +86,7 @@ dunce = { version = "1.0.5", optional = true }
 nix = { version = "0.31", features = ["fs"] }
 
 [build-dependencies]
-probe-rs-target = { workspace = true, optional = true, features = ["bincode"] }
+probe-rs-target = { workspace = true, optional = true, features = ["builtin-database"] }
 
 [dev-dependencies]
 env_logger = "0.11"

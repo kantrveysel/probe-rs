@@ -40,11 +40,10 @@ pub fn register_plugin() {
 }
 
 fn targets() -> Vec<ChipFamily> {
-    const ESPRESSIF_TARGETS: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/targets.bincode"));
+    const ESPRESSIF_TARGETS: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/targets.msgpack"));
 
-    bincode::serde::decode_from_slice(ESPRESSIF_TARGETS, bincode::config::standard())
+    rmp_serde::from_slice(ESPRESSIF_TARGETS)
         .expect("Failed to deserialize builtin targets. This is a bug")
-        .0
 }
 
 // A magic number that resides in the ROM of Espressif chips. This points to 4 bytes that are mostly

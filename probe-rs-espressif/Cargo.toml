@@ -14,7 +14,7 @@ rust-version.workspace = true
 probe-rs = { workspace = true, features = ["flate2"] }
 probe-rs-target.workspace = true
 
-bincode = { version = "2", features = ["serde"] }
+rmp-serde = "1"
 bitvec = "1"
 docsplay.workspace = true
 nusb.workspace = true
@@ -27,7 +27,7 @@ espflash = { version = "4.5", default-features = false }
 
 [build-dependencies]
 probe-rs = { workspace = true, features = ["test"] }
-probe-rs-target = { workspace = true, features = ["bincode"] }
+probe-rs-target = { workspace = true, features = ["builtin-database"] }
 
 [lints]
 workspace = true
